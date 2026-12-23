@@ -1,7 +1,7 @@
 package net.tutla.client.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.ScreenEffectRenderer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.tutla.client.module.NoFire;
@@ -44,8 +44,8 @@ public abstract class MixinScreenEffectRenderer {
         args.set(1, (float)args.get(1) - y);
     }*/ // thank you improper for your totem code // TODO: add totem size
 
-    @Inject(method = "renderFire", at = @At("HEAD"), cancellable = true)
-    private static void renderFire(PoseStack poseStack, MultiBufferSource bufferSource, TextureAtlasSprite sprite, CallbackInfo ci) {
+    @Inject(method = "submitFire", at = @At("HEAD"), cancellable = true)
+    private static void submitFire(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, TextureAtlasSprite sprite, CallbackInfo ci) {
         if (TutlaUtil.isModuleEnabled(NoFire.class))
             ci.cancel();
     }

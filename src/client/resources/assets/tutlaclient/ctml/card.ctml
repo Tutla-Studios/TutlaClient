@@ -1,0 +1,10 @@
+          <button callback="toggle_@id@"
+                  class="w-full flex flex-row items-center gap-2 px-2 py-[5px] rounded border text-left focus:border-[#ffbe6b] ${cardClass_@id@}">
+            <div class="flex-1 min-w-0 flex flex-col gap-[2px]">
+              <div class="w-full truncate text-sm ${nameClass_@id@}" text="${name_@id@}"></div>
+              <div class="w-full text-xs text-[#a58b6d]" text="${description_@id@}"></div>
+            </div>
+            <div class="shrink-0 w-[22px] h-[12px] p-[2px] flex flex-row items-center rounded-full ${trackClass_@id@}">
+              <div class="w-[8px] h-[8px] rounded-full ${knobClass_@id@}"></div>
+            </div>
+          </button>

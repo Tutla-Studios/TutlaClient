@@ -1,7 +1,6 @@
 package net.tutla.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import io.github.itzispyder.improperui.ImproperUIAPI;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -12,12 +11,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.tutla.client.config.Config;
 import net.tutla.client.module.*;
-import net.tutla.client.ui.MenuCallback;
-import org.lwjgl.glfw.GLFW;
+import net.tutla.client.ui.MenuScreen;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class TutlaClientInitializer implements ClientModInitializer {
@@ -25,23 +21,23 @@ public class TutlaClientInitializer implements ClientModInitializer {
     public static KeyMapping menuKey;
     private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("tutlaclient", "keys"));
 
-    private static final Map<Class<? extends Module>, Module> modules = new HashMap<>();
+    private static final Map<Class<? extends Module>, Module> modules = new LinkedHashMap<>();
 
     @Override
 	public void onInitializeClient() {
         menuKey = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping(
                         "key.tutlaclient.menuKey", // The translation key for the key mapping.
-                        InputConstants.Type.KEYSYM, // // The type of the keybinding; KEYSYM for keyboard, MOUSE for mouse.
-                        GLFW.GLFW_KEY_K, // The GLFW keycode of the key.
+                        InputConstants.Type.KEYBOARD, // The type of the keybinding; KEYBOARD for keyboard, MOUSE for mouse.
+                        InputConstants.KEY_K, // The keycode of the key.
                         CATEGORY // The category of the mapping.
                 )
         );
         leaveKey = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping(
                         "key.tutlaclient.leaveKey", // The translation key for the key mapping.
-                        InputConstants.Type.KEYSYM, // // The type of the keybinding; KEYSYM for keyboard, MOUSE for mouse.
-                        GLFW.GLFW_KEY_P, // The GLFW keycode of the key.
+                        InputConstants.Type.KEYBOARD, // The type of the keybinding; KEYBOARD for keyboard, MOUSE for mouse.
+                        InputConstants.KEY_P, // The keycode of the key.
                         CATEGORY // The category of the mapping.
                 )
         );
@@ -53,7 +49,7 @@ public class TutlaClientInitializer implements ClientModInitializer {
             Minecraft mc = Minecraft.getInstance();
             while (leaveKey.consumeClick()) {
                 if (mc.getCurrentServer() != null) {
-                    mc.disconnect(new DisconnectedScreen(mc.screen, Component.literal("Left World"), Component.literal("")), false);
+                    mc.disconnect(new DisconnectedScreen(mc.gui.screen(), Component.literal("Left World"), Component.literal("")), false);
                 }
             }
             while (menuKey.consumeClick()){
@@ -66,8 +62,7 @@ public class TutlaClientInitializer implements ClientModInitializer {
 	}
 
     public static void openMenu() {
-        ImproperUIAPI.parseAndRunFile("tutlaclient", "menu.ui", new MenuCallback());
-        ImproperUIAPI.collectContext();
+        MenuScreen.open();
     }
 
     public static Map<Class<? extends Module>, Module> getModules(){

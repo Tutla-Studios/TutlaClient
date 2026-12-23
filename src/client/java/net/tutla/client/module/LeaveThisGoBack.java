@@ -2,6 +2,7 @@ package net.tutla.client.module;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
+import net.tutla.client.Category;
 import net.tutla.client.Module;
 import net.tutla.client.util.TutlaUtil;
 import net.tutla.client.config.ConfigType;
@@ -12,7 +13,7 @@ public class LeaveThisGoBack extends Module {
     private static int previousSelectedSlot = -1;
 
     public LeaveThisGoBack() {
-        super("LeaveThis, GoBack!", "Double click the same slot to go back to the previous slot");
+        super("LeaveThis, GoBack!", "Press a slot twice to go back to the previous slot", Category.PVP);
         setConfig("leavethisgoback", ConfigType.BOOLEAN);
     }
 
@@ -21,10 +22,7 @@ public class LeaveThisGoBack extends Module {
         for (int i = 0; i < 9; i++) {
             int key = client.options.keyHotbarSlots[i].getDefaultKey().getValue();
 
-            boolean down = InputConstants.isKeyDown(
-                    client.getWindow(),
-                    key
-            );
+            boolean down = InputConstants.isKeyDown(key);
 
             if (down && !prevState[i]) {
                 if (previousSelectedSlot == -1) {

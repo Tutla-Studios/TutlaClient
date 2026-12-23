@@ -14,7 +14,7 @@
   "mixins": [
     "MixinCamera",
     "MixinGameRenderer",
-    "MixinGui",
+    "MixinHud",
     "MixinLightMap",
     "MixinScreenEffectRenderer"
   ]

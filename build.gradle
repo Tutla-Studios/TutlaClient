@@ -26,6 +26,11 @@ loom {
 
 }
 
+// Jars are named <mod name>-<mod version>-<minecraft version>
+tasks.withType(AbstractArchiveTask).configureEach {
+	archiveVersion = "${project.mod_version}-${project.minecraft_version}"
+}
+
 fabricApi {
 	configureDataGeneration {
 		client = true
@@ -40,14 +45,23 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-    implementation files("libs/ImproperUI-26.1-0.0.7-BETA.jar")
+
+	// CraftyTML draws the menu, and needs Tums
+	implementation files("libs/craftytml-${project.minecraft_version}-${project.ctml_version}.jar")
+	implementation files("libs/tums-${project.tums_version}-${project.minecraft_version}.jar")
 }
 
 processResources {
-	inputs.property "version", project.version
+	def props = [
+			version          : project.mod_version,
+			minecraft_version: project.minecraft_version,
+			ctml_version     : project.ctml_version,
+			tums_version     : project.tums_version
+	]
+	inputs.properties props
 
 	filesMatching("fabric.mod.json") {
-		expand "version": inputs.properties.version
+		expand props
 	}
 }
 

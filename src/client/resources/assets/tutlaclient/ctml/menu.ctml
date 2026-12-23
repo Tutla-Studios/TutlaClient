@@ -1,0 +1,37 @@
+<ctml class="w-full h-full flex flex-col items-center justify-center p-2 md:p-4 bg-black/50 text-[#f3e3cf]">
+
+  <div class="w-full h-full max-w-[560px] max-h-[320px] flex flex-col overflow-hidden rounded-lg border border-[#4a3119] bg-[#15100c]/95 shadow-xl shadow-black/60">
+
+    <div class="w-full shrink-0 flex flex-row items-center gap-2 px-2 py-[6px] border-b border-[#38260f] bg-gradient-to-r from-[#3a2410] to-[#1b130c]">
+      <img src="tutlaclient:icon.png" class="w-4 h-4 shrink-0 rounded-sm"></img>
+      <span class="font-bold whitespace-nowrap text-[#ffb347]" text="Tutla Client"></span>
+      <span class="hidden sm:block px-1 py-[1px] rounded-sm bg-[#ff9b21]/15 text-xs whitespace-nowrap text-[#ffbe6b]" text="${enabledCount} on"></span>
+      <div class="flex-1"></div>
+      <input id="search" type="text" placeholder="Search" maxlength=32 callback="search"
+             class="w-[80px] sm:w-[120px] px-1 py-[2px] rounded-sm border border-[#4a3119] bg-[#0e0a07] text-xs text-[#f3e3cf] placeholder-[#8a7258] caret-[#ff9b21] focus:border-[#ff9b21]">
+    </div>
+
+    <div class="w-full flex-1 min-h-0 flex flex-col md:flex-row">
+
+      <div class="w-full md:w-[104px] shrink-0 flex flex-row md:flex-col gap-1 p-[6px] border-b md:border-b-0 md:border-r border-[#38260f] bg-[#1b130c]">
+@tabs@
+      </div>
+
+      <div id="modules" tabindex=-1 class="w-full md:w-auto flex-1 min-w-0 min-h-0 p-[6px] overflow-x-hidden overflow-y-auto scrollbar-thin scrollbar-rounded scrollbar-thumb-[#6b4720] scrollbar-track-[#1b130c]">
+        <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-[6px]">
+@cards@
+        </div>
+        <div class="w-full py-4 text-center text-xs text-[#8a7258] ${emptyClass}" text="No modules found"></div>
+      </div>
+
+    </div>
+
+    <div class="w-full shrink-0 flex flex-row items-center justify-between gap-2 px-2 py-[5px] border-t border-[#38260f] bg-[#1b130c]">
+      <span class="flex-1 min-w-0 truncate text-xs text-[#8a7258]" text="Changes save automatically"></span>
+      <button class="shrink-0 px-3 py-[2px] rounded-sm border border-[#ffb347] bg-[#ff9b21] text-xs font-bold text-shadow-none text-[#1b130c] hover:bg-[#ffb347] active:bg-[#d97f12] focus:border-white"
+              callback="done" text="Done"></button>
+    </div>
+
+  </div>
+
+</ctml>

@@ -1,0 +1,2 @@
+        <button class="flex-1 md:flex-none md:w-full px-[6px] py-[3px] rounded-sm border text-xs text-center md:text-left whitespace-nowrap focus:border-[#ffbe6b] ${tabClass_@id@}"
+                callback="tab_@id@" text="${tabTitle_@id@}"></button>

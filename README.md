@@ -44,7 +44,19 @@
 
 ## 🛠️ Configuration
 
-Configure via the in-game menu (Default key: `k`)
+Configure via the in-game menu (Default key: `k`). Changes save automatically to `config/tutlaclient.properties`.
+
+---
+
+## 📦 Requirements
+
+| Minecraft | Fabric API | [CraftyTML](https://modrinth.com/mod/ctml) | [Tums](https://modrinth.com/mod/tums) |
+|-----------|------------|--------------------------------------------|---------------------------------------|
+| 26.3      | ✅          | 1.0.0+                                     | 1.0.0+                                |
+
+### Building
+
+`./gradlew build` builds `build/libs/tutlaclient-<mod version>-<minecraft version>.jar`. Each Minecraft version has its own branch.
 
 ---
 
