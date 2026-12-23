@@ -52,7 +52,7 @@ Configure via the in-game menu (Default key: `k`). Changes save automatically to
 
 | Minecraft | Fabric API | [CraftyTML](https://modrinth.com/mod/ctml) | [Tums](https://modrinth.com/mod/tums) |
 |-----------|------------|--------------------------------------------|---------------------------------------|
-| 26.3      | ✅          | 1.0.0+                                     | 1.0.0+                                |
+| 26.4.1    | ✅          | 1.1.0+                                     | 1.1.0+                                |
 
 ### Building
 

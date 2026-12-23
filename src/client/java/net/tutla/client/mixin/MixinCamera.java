@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Camera.class)
 public abstract class MixinCamera {
 
-    @Inject(method = "getFluidInCamera", at = @At("RETURN"), cancellable = true)
+    @Inject(method = "getFogType", at = @At("RETURN"), cancellable = true)
     public void getSubmersionType(CallbackInfoReturnable<FogType> cir) {
         if (TutlaUtil.isModuleEnabled(ClearWater.class)) {
             cir.setReturnValue(FogType.NONE);
